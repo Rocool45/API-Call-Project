@@ -1,0 +1,24 @@
+.card-header h2 {
+  font-size: 1.1rem;
+  white-space: nowrap;        /* Prevent title wrapping */
+  overflow: hidden;           /* Hide extra text */
+  text-overflow: ellipsis;    /* Show "..." */
+  margin: 0;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0px 3px 6px rgba(0,0,0,0.1); /* Subtle shadow */
+}
+
+.card-body p {
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: none;
+}
