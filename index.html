@@ -11,8 +11,9 @@
     <link rel="stylesheet" href="./assets/css/style.css" />
     <style></style>
   </head>
+  <body>
 
-  <div class="container">
+     <div class="container">
     <div class="row py-5">
         <div class="col-md-8 offset-md-2">
             <div class="card">
@@ -42,7 +43,9 @@
                         </select>
                     </div>
                     
-                    <button type="submit" id="AddPost" class="btn btn-primary btn-block">Add Post</button>
+                    <button type="submit" id="AddPostBtn" class="btn btn-primary btn-block">Add Post</button>
+                    <button type="button" id="UpdatePostBtn" class="btn btn-primary btn-block d-none">Update Post</button>
+
                   </form>
                 </div>
             </div>
@@ -54,7 +57,17 @@
     </div>
   </div>
 
-  <body>
+  <div class="spiner d-none" id="spiner">
+
+  <div id="spin" class="d-flex justify-content-center">
+  <div class="spinner-border" role="status">
+    <span class="sr-only">Loading...</span>
+  </div>
+</div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script src="./assets/js/app.js"></script>
   </body>
 </html>
