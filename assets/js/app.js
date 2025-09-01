@@ -43,7 +43,7 @@ xhr.onerror = () => {
 };
 
 const templating = (ele) => {
-  result = "";
+  let  result = "";
 
   ele.forEach((po) => {
     result += ` <div class="col-md-4 mb-5">
@@ -78,6 +78,7 @@ const onPostAdd = (eve) => {
   let xhr = new XMLHttpRequest();
 
   xhr.open("POST", post_url, true);
+    xhr.setRequestHeader("Auth", "jwt token store in local storage");
   xhr.setRequestHeader("Content-Type", "application/json");
 
   xhr.send(JSON.stringify(Post_obj));
@@ -195,8 +196,6 @@ const onPostUpdate = (ele) => {
 };
 
 const onRemove = (ele) => {
-    spiner.classList.remove("d-none");
-
   Swal.fire({
   title: "Are you sure?",
   text: "You won't Remove this post!",
@@ -208,7 +207,7 @@ const onRemove = (ele) => {
 }).then((result) => {
   
   if (result.isConfirmed) {
-
+spiner.classList.remove("d-none")
     let Remove_id = ele.closest(".card").id;
 
     let Remove_url = `${base_url}/posts/${Remove_id}`;
@@ -220,33 +219,22 @@ const onRemove = (ele) => {
     xhr.send(null);
 
     xhr.onload = function () {
-        spiner.classList.add("d-none");
-
+      spiner.classList.add("d-none")
       if (xhr.status >= 200 && xhr.status <= 299) {
+        ele.closest(".col-md-4").remove()
+        snakbar("The Post is Removed Successfully","success")
 
-        let data = JSON.parse(xhr.response);
-        ele.closest(".col-md-4").remove();
-
-      } else {
-        console.error(`work in process`);
-      }
-    
-};
- xhr.onerror = function () {
-          spiner.classList.add("d-none");
-  snakbar("Network error while deleting!", "error")
-    };
-       Swal.fire({
-      title: "Deleted!",
-      text: "Your post has been deleted.",
-      icon: "success"
-    });
-    }
+    }else{
+    cl("Error")
   }
-);
-
-
-};
+  }
+  xhr.onerror =function (){
+    spiner.classList.add("d-none")
+    snakbar("Network Error","error")
+  }
+}
+})
+}
 
 postsForm.addEventListener("submit", onPostAdd);
 UpdatePostBtn.addEventListener("click", onPostUpdate);
