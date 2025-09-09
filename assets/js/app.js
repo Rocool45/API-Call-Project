@@ -21,6 +21,8 @@ const snakbar =(masg,icon)=>{
 let base_url = "https://jsonplaceholder.typicode.com";
 let post_url = `${base_url}/posts`;
 
+const fatchdata=()=>{
+  
 let xhr = new XMLHttpRequest();
 spiner.classList.remove("d-none")
 xhr.open("GET", post_url, true);
@@ -41,6 +43,8 @@ xhr.onerror = () => {
   spiner.classList.add("d-none")
   snakbar("Network Error! Please check your connection.", "error")
 };
+}
+fatchdata()
 
 const templating = (ele) => {
   let  result = "";
@@ -78,7 +82,7 @@ const onPostAdd = (eve) => {
   let xhr = new XMLHttpRequest();
 
   xhr.open("POST", post_url, true);
-    xhr.setRequestHeader("Auth", "jwt token store in local storage");
+    xhr.setRequestHeader("Authorization", "Bearer YOUR_TOKEN_HERE");
   xhr.setRequestHeader("Content-Type", "application/json");
 
   xhr.send(JSON.stringify(Post_obj));
@@ -145,9 +149,14 @@ const onEdit = (ele) => {
       AddPostBtn.classList.add("d-none");
       UpdatePostBtn.classList.remove("d-none");
     } else {
-      console.error(`work in process`);
+   snakbar("Failed to fetch post for editing", "error");
+
     }
   };
+    xhr.onerror = () => {
+  spiner.classList.add("d-none")
+  snakbar("Update failed! Check your connection.", "error")
+};
 };
 
 const onPostUpdate = (ele) => {
@@ -166,6 +175,7 @@ const onPostUpdate = (ele) => {
 
   let xhr = new XMLHttpRequest();
   xhr.open("PATCH", Updated_url, true);
+  xhr.setRequestHeader("Authorization", "Bearer YOUR_TOKEN_HERE");
   xhr.setRequestHeader("Content-Type", "application/json");
   xhr.send(JSON.stringify(Updated_obj));
 
